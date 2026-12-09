@@ -6,6 +6,8 @@
 
 把 Markdown 变成可以直接粘贴进微信公众号编辑器的精致排版。
 
+**在线版（SaaS）**：<https://wenyi.zeanai.com/>
+
 ![License](https://img.shields.io/badge/license-AGPL--3.0-blue)
 ![Themes](https://img.shields.io/badge/themes-16-059669)
 ![Headings](https://img.shields.io/badge/headings-18-c8452f)
@@ -32,6 +34,8 @@
 核心排版不依赖后端；草稿和设置保存在当前浏览器。
 
 ## 快速开始
+
+不想本地安装？直接打开在线版：<https://wenyi.zeanai.com/>。
 
 ### 环境
 
