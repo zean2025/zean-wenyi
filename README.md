@@ -56,10 +56,10 @@ python serve.py
 <p align="center">
   <img src="./docs/wechat-group.png" alt="微信交流群二维码" width="280"><br>
   <strong>扫码进群领取预览账号</strong><br>
-  微信：<code>zzling2024</code>
+  微信号：<code>zzling2024</code>
 </p>
 
-> 如果二维码失效，直接加微信：zzling2024。
+> 如果二维码失效，直接加微信号：zzling2024。
 
 ### 可选：启动知识星球同步后端
 

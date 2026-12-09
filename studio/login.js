@@ -64,7 +64,7 @@
           '</a>' +
           '<div class="gate-group-info">' +
             '<strong>\u626b\u7801\u8fdb\u7fa4\u9886\u53d6\u9884\u89c8\u8d26\u53f7</strong>' +
-            '<span>\u5fae\u4fe1\uff1azzling2024</span>' +
+            '<span>\u5fae\u4fe1\u53f7\uff1azzling2024</span>' +
           '</div>' +
         '</div>' +
       '</div>';
