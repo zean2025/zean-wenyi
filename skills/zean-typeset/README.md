@@ -82,19 +82,22 @@ npm install
 
 ## 豆包工作安装
 
-### 方式一：技能库上传（推荐）
+### 最短方法：上传 zip
 
 1. 打开豆包工作，切到「工作模式」，先新建一个任务。
 2. 左侧进入「技能 · 连接器 · 伙伴」。
 3. 点「新建 / 上传技能」，选择 `zean-typeset-1.0.0.zip`。
 4. 新建任务或重启豆包，在输入框输入 `/`，选择「泽安文译公众号排版」。
 
-### 方式二：复制到用户技能目录
+### 备用方法：复制到用户技能目录
 
-Windows：
+Windows PowerShell：
 
-```text
-%LOCALAPPDATA%\DoubaoWork\User Data\Default\.doubaowork\agent_mode\workspace\.user_skills\zean-typeset\
+```powershell
+$zip = "$HOME\Downloads\zean-typeset-1.0.0.zip"
+$dst = "$env:LOCALAPPDATA\DoubaoWork\User Data\Default\.doubaowork\agent_mode\workspace\.user_skills\zean-typeset"
+New-Item -ItemType Directory -Force $dst | Out-Null
+Expand-Archive $zip -DestinationPath $dst -Force
 ```
 
 macOS：
@@ -103,7 +106,11 @@ macOS：
 ~/Library/Application Support/DoubaoWork/<profile>/.doubaowork/agent_mode/workspace/.user_skills/zean-typeset/
 ```
 
-把 zip 解压到这里，确保目录第一层直接是 `SKILL.md`，然后新建任务或重启豆包。
+把 zip 解压到这里，确保目录第一层直接是 `SKILL.md`，然后新建任务或重启豆包。若客户端是内置工作模式，Windows 路径可能改成：
+
+```text
+%LOCALAPPDATA%\Doubao\User Data\Default\.doubao\agent_mode\workspace\.user_skills\zean-typeset\
+```
 
 ## DeepSeek 安装
 
@@ -111,11 +118,25 @@ macOS：
 
 ### 方式一：DeepSeek Harness（DSH）
 
-```bash
-# 安装 Node.js 18+ 后启动
-npx @deepseek-ai/dsh web
+DSH 是 DeepSeek 官方的开发者预览版 Agent 框架：<https://github.com/deepseek-ai/deepseek-harness>。
 
-# 把发布包解压到全局技能目录
+Windows PowerShell：
+
+```powershell
+# 先安装 Node.js 18+；把 zip 放到 Downloads
+$zip = "$HOME\Downloads\zean-typeset-1.0.0.zip"
+$dst = "$HOME\.dsh\skills\zean-typeset"
+New-Item -ItemType Directory -Force $dst | Out-Null
+Expand-Archive $zip -DestinationPath $dst -Force
+cd $dst
+npm install
+npx @deepseek-ai/dsh web
+```
+
+macOS / Linux：
+
+```bash
+npx @deepseek-ai/dsh web
 mkdir -p ~/.dsh/skills
 unzip zean-typeset-1.0.0.zip -d ~/.dsh/skills/zean-typeset
 cd ~/.dsh/skills/zean-typeset
@@ -153,7 +174,7 @@ npm install
 
 SKILL.md 会自动描述触发条件和工作流。Codex / Cursor 也可以直接读取 `SKILL.md` 和 `references/`。
 
-> 如果 skill 不在仓库里（例如复制到了全局 `~/.claude/skills`），设置 `ZEAN_STUDIO_ROOT` 指向仓库的 `studio/` 目录；推荐用软链接而不是复制。渲染器也会尝试从当前工作目录的 `studio/` 查找。
+> 从仓库直接使用时，渲染器会找根目录的 `studio/`；发布包内已经自带 `templates/studio/`，复制到全局 skills 目录也能独立渲染。只有把仓库源码单独拆开时，才需要设置 `ZEAN_STUDIO_ROOT`。
 
 ## 命令行测试
 
