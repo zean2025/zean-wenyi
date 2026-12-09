@@ -57,7 +57,7 @@ python serve.py
   <img src="./docs/wechat-group.png" alt="微信交流群二维码" width="280">
 </p>
 
-> 二维码失效，加泽安微信：zzling2024。
+> 如果二维码失效，加泽安微信：zzling2024。
 
 ### 可选：启动知识星球同步后端
 
