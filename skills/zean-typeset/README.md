@@ -25,7 +25,9 @@ skills/zean-typeset/
     sample.md
     sample.spec.json
     brand.spec.json
-  output/              # 生成结果，已 gitignore
+  zean-typeset-1.0.0.zip   # WorkBuddy / 豆包发布包
+  dist/                    # 打包中间目录，已 gitignore
+  output/                  # 生成结果，已 gitignore
 ```
 
 ## 安装
@@ -44,6 +46,96 @@ npm install
 ```bash
 npx playwright install chromium
 ```
+
+## 构建发布包
+
+```bash
+cd skills/zean-typeset
+python scripts/package.py
+```
+
+会生成 `zean-typeset-1.0.0.zip`。zip 根目录直接是 `SKILL.md`，并包含：
+
+- `references/`：主题、标题、spec、示例
+- `scripts/`：目录解析和渲染器
+- `templates/studio/`：自带一份前端，不依赖本仓库
+- `package.json`：Playwright 依赖
+- `LICENSE` / `NOTICE`
+
+发布包不会包含 `node_modules`、`dist/` 或生成结果。
+
+## WorkBuddy 上架
+
+1. 打开 <https://open.workbuddy.cn/>，登录并完成实名认证。
+2. 补齐开发者信息（头像、昵称、简介），否则发布入口不会解锁。
+3. 进入技能发布管理，创建技能，上传 `zean-typeset-1.0.0.zip`。
+4. 填写展示名「泽安文译公众号排版」、简介、示例和分类，提交审核。
+5. 审核通过并发布后，用户可在 WorkBuddy 技能市场搜索并添加。
+
+WorkBuddy 的技能脚本通过 Bash 执行。用户机器需要 Node.js 18+、Chrome / Edge，并在技能目录执行一次：
+
+```bash
+npm install
+```
+
+如果 WorkBuddy 的运行环境不允许 Node / Bash，或没有浏览器，直接用[在线版](https://wenyi.zeanai.com/)排版。
+
+## 豆包工作安装
+
+### 方式一：技能库上传（推荐）
+
+1. 打开豆包工作，切到「工作模式」，先新建一个任务。
+2. 左侧进入「技能 · 连接器 · 伙伴」。
+3. 点「新建 / 上传技能」，选择 `zean-typeset-1.0.0.zip`。
+4. 新建任务或重启豆包，在输入框输入 `/`，选择「泽安文译公众号排版」。
+
+### 方式二：复制到用户技能目录
+
+Windows：
+
+```text
+%LOCALAPPDATA%\DoubaoWork\User Data\Default\.doubaowork\agent_mode\workspace\.user_skills\zean-typeset\
+```
+
+macOS：
+
+```text
+~/Library/Application Support/DoubaoWork/<profile>/.doubaowork/agent_mode/workspace/.user_skills/zean-typeset/
+```
+
+把 zip 解压到这里，确保目录第一层直接是 `SKILL.md`，然后新建任务或重启豆包。
+
+## DeepSeek 安装
+
+官方 DeepSeek 对话 / API **没有原生 Skill 安装入口**，不要把 `.zip` 直接发给普通 DeepSeek 对话。可选三种方式：
+
+### 方式一：DeepSeek Harness（DSH）
+
+```bash
+# 安装 Node.js 18+ 后启动
+npx @deepseek-ai/dsh web
+
+# 把发布包解压到全局技能目录
+mkdir -p ~/.dsh/skills
+unzip zean-typeset-1.0.0.zip -d ~/.dsh/skills/zean-typeset
+cd ~/.dsh/skills/zean-typeset
+npm install
+```
+
+也可以放到项目的 `.dsh/skills/zean-typeset/`。进入 DSH 后：
+
+```text
+/skills
+/skill zean-typeset
+```
+
+### 方式二：Claude Code / Codex / Cursor + DeepSeek 模型
+
+这些 Agent 本身支持 `SKILL.md`。把 `zean-typeset/` 放进对应 skills 目录，再在模型设置里选择 DeepSeek 即可。
+
+### 方式三：不执行脚本
+
+如果平台不能运行 Node / Playwright，直接把 Markdown 粘贴到[在线版](https://wenyi.zeanai.com/)，按本 Skill 给出的主题、标题和参数手动选择。
 
 ## 给 Claude Code 使用
 

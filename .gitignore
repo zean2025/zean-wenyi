@@ -20,3 +20,6 @@ __pycache__/
 # Skill generated output
 skills/zean-typeset/output/
 skills/zean-typeset/node_modules/
+
+# Skill package staging
+skills/zean-typeset/dist/

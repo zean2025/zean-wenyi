@@ -1,6 +1,20 @@
 ---
 name: zean-typeset
+display_name: 泽安文译公众号排版
+display_name_en: Zean Wenyi WeChat Typesetter
 description: 把 Markdown 排成可直接粘贴进微信公众号编辑器的 HTML。支持 16 套主题、18 种标题样式，以及用自然语言调整字号、行高、段距、背景、图片排布和作者签名；适用于“帮我排版 / 换个风格 / 调标题 / 生成公众号文章”等请求。
+description_zh: 用自然语言选择 16 套主题和 18 种标题样式，生成可粘贴到公众号的排版 HTML。
+description_en: Typeset Markdown for WeChat Official Accounts with 16 themes and 18 heading styles.
+version: 1.0.0
+author: "泽安"
+examples_zh:
+  - "用空山听墨排版这篇文章，标题跟随主题，段落松一点。"
+  - "把这篇教程排成苍梧快讯，标题用科技刊头，图片自动轮播。"
+  - "换成朱栏社论，标题大字刊物，文末加作者介绍。"
+examples_en:
+  - "Typeset this article with 空山听墨, follow the theme headings, and add more spacing."
+  - "Use 苍梧快讯 with the 科技刊头 heading style and auto carousel images."
+  - "Switch to 朱栏社论 with 大字刊物 headings and an author bio."
 ---
 
 # 泽安文译排版 Skill
@@ -8,6 +22,14 @@ description: 把 Markdown 排成可直接粘贴进微信公众号编辑器的 HT
 这是一个“自然语言设计导演 + 确定性渲染器”的 Skill。
 
 用户给 Markdown + 一句设计要求，你负责选择主题、标题样式和细节参数，然后调用本地渲染器生成**样式全内联**的 HTML 预览。不要自己手写整篇 HTML/CSS。
+
+## 运行环境与安装
+
+- Node.js 18+，以及 Chrome / Edge（或 Playwright Chromium）。
+- 发布包里已经包含一份 `studio/` 前端；从本仓库运行时直接用仓库根目录的 `studio/`。
+- 首次使用在技能目录执行一次 `npm install`，安装 Playwright；之后运行 `node scripts/render.mjs ...`。
+- 如果所在平台不能执行 Node / 浏览器，直接使用在线版 <https://wenyi.zeanai.com/>，按本 Skill 选出的主题和参数手动排版。
+- WorkBuddy、豆包工作、DeepSeek 的安装/导入方式见 `README.md`。
 
 ## 什么时候用
 

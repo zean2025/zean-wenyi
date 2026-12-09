@@ -1,8 +1,11 @@
 {
   "name": "zean-typeset-skill",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
   "description": "泽安文译排版 Skill：自然语言选择主题/标题/细节，生成可粘贴到公众号的 HTML。",
   "scripts": {
     "render": "node scripts/render.mjs"

@@ -205,6 +205,16 @@ Agent 会把它转成 spec，生成带「复制到公众号」按钮的预览页
 
 Skill 不需要知识星球后端，也不需要 token。
 
+### 安装到 WorkBuddy / 豆包工作 / DeepSeek
+
+统一发布包：[zean-typeset-1.0.0.zip](./skills/zean-typeset/zean-typeset-1.0.0.zip)（zip 根目录直接是 `SKILL.md`）。
+
+- **WorkBuddy**：在 [WorkBuddy 开放平台](https://open.workbuddy.cn/) 完成登录、实名认证和开发者信息后，进入技能发布，上传上面的 zip，提交审核；审核通过后可在 WorkBuddy 技能市场搜索「泽安文译公众号排版」。
+- **豆包工作**：切到「工作模式」→「技能 · 连接器 · 伙伴」→「新建 / 上传技能」→ 选择 zip；安装后新建任务或重启，在输入框输入 `/` 调用。
+- **DeepSeek**：官方 DeepSeek 对话 / API 没有原生 Skill 安装入口。用 DeepSeek Harness（DSH）时，把解压后的 `zean-typeset/` 放到 `~/.dsh/skills/` 或项目的 `.dsh/skills/`，然后 `/skills`、`/skill zean-typeset`。也可以把同一个文件夹装到 Claude Code / Codex / Cursor，再让它们使用 DeepSeek 模型。
+
+这三种方式都需要 Node.js 18+ 和 Chrome / Edge；首次使用在技能目录运行一次 `npm install`。如果平台不能执行 Node / 浏览器，直接用[在线版](https://wenyi.zeanai.com/)手工排版。详细的平台路径和排错见 [Skill README](./skills/zean-typeset/README.md)。
+
 ## 项目结构
 
 ```text
@@ -216,6 +226,7 @@ Skill 不需要知识星球后端，也不需要 token。
 │  ├─ serve.py              本地静态服务器（仅前端）
 │  └─ zsxq-sync/            可选：知识星球同步后端
 ├─ skills/zean-typeset/     AI 排版 Skill
+│  └─ zean-typeset-1.0.0.zip  可直接上传 WorkBuddy / 豆包
 ├─ docs/                    README 截图
 ├─ LICENSE
 └─ README.md

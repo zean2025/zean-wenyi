@@ -29,6 +29,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const skillDir = path.resolve(__dirname, '..');
 const studioCandidates = [
   process.env.ZEAN_STUDIO_ROOT,
+  path.resolve(skillDir, 'studio'),
+  path.resolve(skillDir, 'templates', 'studio'),
   path.resolve(skillDir, '..', '..', 'studio'),
   path.resolve(process.cwd(), 'studio'),
   path.resolve(process.cwd(), '..', 'studio'),
@@ -209,7 +211,7 @@ async function loadPlaywright() {
     return await import(pathToFileURL(fallback).href);
   }
   fail(
-    '没有找到 Playwright。请在 skills/zean-typeset 运行 npm install，或先安装 studio/zsxq-sync 的后端依赖。',
+    '没有找到 Playwright。请在技能目录运行 npm install，或先安装 studio/zsxq-sync 的后端依赖。',
   );
 }
 
