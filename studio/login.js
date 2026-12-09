@@ -58,8 +58,15 @@
           '<p class="gate-err" id="login-err"></p>' +
           '<button type="submit" class="gate-btn">\u767b\u5f55</button>' +
         '</form>' +
-        '<p class="gate-hint"><a href="https://github.com/zean2025/zean-wenyi/blob/main/docs/wechat-group.png" target="_blank" rel="noopener">\u9884\u89c8\u8d26\u53f7 \u00b7 \u626b\u7801\u8fdb\u7fa4\u9886\u53d6</a></p>' +
-        '<p class="gate-source"><a href="https://github.com/zean2025/zean-wenyi" target="_blank" rel="noopener">\u6e90\u4ee3\u7801 \u00b7 AGPL-3.0</a></p>' +
+        '<div class="gate-group">' +
+          '<a class="gate-group-qr" href="wechat-group.png" target="_blank" rel="noopener" aria-label="\u6253\u5f00\u5fae\u4fe1\u4ea4\u6d41\u7fa4\u4e8c\u7ef4\u7801">' +
+            '<img src="wechat-group.png" alt="\u5fae\u4fe1\u4ea4\u6d41\u7fa4\u4e8c\u7ef4\u7801">' +
+          '</a>' +
+          '<div class="gate-group-info">' +
+            '<strong>\u626b\u7801\u8fdb\u7fa4\u9886\u53d6\u9884\u89c8\u8d26\u53f7</strong>' +
+            '<span>\u5fae\u4fe1\uff1azzling2024</span>' +
+          '</div>' +
+        '</div>' +
       '</div>';
 
     document.documentElement.classList.add('locked');

@@ -11,9 +11,11 @@ data/
 .env
 *.log
 
-# 系统文件
+# 系统文件 / Python 缓存
 .DS_Store
 Thumbs.db
+__pycache__/
+*.pyc
 
 # Skill generated output
 skills/zean-typeset/output/
