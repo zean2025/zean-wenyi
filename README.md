@@ -37,6 +37,16 @@
 
 不想本地安装？直接打开在线版：<https://wenyi.zeanai.com/>。
 
+扫码进群领取：
+
+<p align="center">
+  <img src="./docs/wechat-group.png" alt="微信交流群二维码" width="280"><br>
+  <strong>扫码进群领取预览账号</strong><br>
+  微信号：<code>zzling2024</code>
+</p>
+
+> 如果二维码失效，直接加微信号：zzling2024。
+
 ### 环境
 
 - Python 3.9+（只用于本地静态服务器）
@@ -55,15 +65,6 @@ python serve.py
 
 打开 <http://127.0.0.1:8123>。
 
-本地预览账号不在仓库公开，扫码进群领取：
-
-<p align="center">
-  <img src="./docs/wechat-group.png" alt="微信交流群二维码" width="280"><br>
-  <strong>扫码进群领取预览账号</strong><br>
-  微信号：<code>zzling2024</code>
-</p>
-
-> 如果二维码失效，直接加微信号：zzling2024。
 
 ### 可选：启动知识星球同步后端
 
