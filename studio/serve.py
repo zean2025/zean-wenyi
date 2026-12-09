@@ -4,8 +4,8 @@
 The backend (zsxq-sync), its token data, README and launcher live under the
 same directory for local development. A plain `python -m http.server` would
 expose all of them, including `zsxq-sync/data/token.json`. This server exposes
-only index.html and root-level .js / .css / .png assets, binds to localhost,
-and returns 404 for everything else.
+only index.html and root-level .js / .css assets, binds to localhost, and
+returns 404 for everything else.
 """
 
 import os
@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
-PUBLIC_SUFFIXES = {".js", ".css", ".png"}
+PUBLIC_SUFFIXES = {".js", ".css"}
 
 
 class StudioHandler(SimpleHTTPRequestHandler):
