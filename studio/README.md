@@ -201,4 +201,4 @@ npm start
 
 本项目采用 **GNU Affero General Public License v3.0（AGPL-3.0-or-later）**，Copyright (C) 2026 泽安。完整文本见仓库根目录的 [LICENSE](../LICENSE)。
 
-如果部署成公开网络服务，请按 AGPL 第 13 条提供源码入口；仓库地址确定后，把源码链接放到页面或登录页。
+如果部署成公开网络服务，请按 AGPL 第 13 条提供源码入口。登录页按产品要求不显示源码链接，可由 README 或仓库页面提供。
