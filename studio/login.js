@@ -7,7 +7,7 @@
   // 凭据的 sha256(用户名 + ':' + 密码)。不存明文账号或密码。
   var CREDENTIAL_HASHES = [
     '7e8404ccb39bc21e7ce1823db2caafd43344d3431f5f52cf655ad02309641376',
-    'c72e30493c040332492dff305a8a92c398399f58ed01f3081b5d7ef082536649'
+    '3931c2f9752f8deba0d3d20e1b6b390ddf1105171b893bf188369194ad2e7269'
   ];
   var SESSION_KEY = 'zean-typeset-auth';
   var SESSION_TTL = 1000 * 60 * 60 * 24; // 24 小时
