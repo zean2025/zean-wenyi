@@ -1,0 +1,14 @@
+{
+  "theme": "空山听墨",
+  "headingStyle": "跟随主题",
+  "font": 16,
+  "leading": 2.05,
+  "spacing": 24,
+  "bgstyle": "无背景",
+  "imgcarousel": "左右滑动",
+  "labels": false,
+  "showtitle": true,
+  "imgborder": true,
+  "brandtoggle": false,
+  "footnotes": true
+}

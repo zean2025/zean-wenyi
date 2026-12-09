@@ -1,0 +1,16 @@
+{
+  "theme": "苍梧快讯",
+  "headingStyle": "科技刊头",
+  "font": 16,
+  "leading": 1.9,
+  "spacing": 18,
+  "bgstyle": "细网格",
+  "gridsize": 28,
+  "imgcarousel": "自动轮播",
+  "labels": true,
+  "showtitle": true,
+  "imgborder": true,
+  "brandtoggle": true,
+  "bio": "我是泽安，持续分享实测过的 AI 工具和办公方法。",
+  "footnotes": true
+}

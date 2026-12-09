@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="zh-CN" data-ui-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>泽安文译 · 公众号排版工作室</title>
+  <meta name="description" content="把 Markdown 变成值得读完的公众号文章。主题、标题、正文与细节，一屏完成。">
+  <meta name="theme-color" content="#F3F0E9">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("zean-studio-ui-theme");
+        var mode = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-ui-theme", mode);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23171614'/%3E%3Cpath d='M11 12h18l-12 16h12' stroke='%23F6F2E9' stroke-width='3' fill='none' stroke-linecap='square'/%3E%3Ccircle cx='29.5' cy='10.5' r='3' fill='%23C8452F'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=128">
+</head>
+<body>
+  <script src="login.js?v=8"></script>
+
+  <header class="topbar">
+    <div class="brand" aria-label="泽安文译工作室">
+      <span class="brand-mark" aria-hidden="true">Z<i></i></span>
+      <span class="brand-text">
+        <strong>泽安文译</strong>
+        <small>ATELIER <em>·</em> 公众号排版工作室</small>
+      </span>
+    </div>
+
+    <div class="top-status">
+      <span class="status-pill"><i class="status-dot"></i><span id="saved">本机自动保存</span></span>
+      <span class="top-hint">WECHAT EDITORIAL SYSTEM</span>
+    </div>
+
+    <div class="head-actions">
+      <button class="icon-btn" id="cmd-open" type="button" title="快捷命令（Ctrl / ⌘ + K）" aria-label="打开快捷命令">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5"/>
+        </svg>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn" id="ui-theme" type="button" title="切换明暗外观" aria-label="切换明暗外观">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9Z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/>
+        </svg>
+      </button>
+      <span class="action-sep" aria-hidden="true"></span>
+      <button class="btn ghost" id="import" type="button" title="导入 Markdown / 文本文件">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg>
+        <span class="btn-label">导入</span>
+      </button>
+      <button class="btn ghost" id="export" type="button" title="导出 Markdown 原稿">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0 4 4m-4-4L8 7"/><path d="M5 17v3h14v-3"/></svg>
+        <span class="btn-label">导出</span>
+      </button>
+
+      <button class="btn zsxq-btn" id="zsxq-sync" type="button" title="把当前文章同步到知识星球">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4.5 12h15M12 4c2.8 3 2.8 13 0 16M12 4c-2.8 3-2.8 13 0 16"/></svg>
+        <span class="zsxq-label">同步到星球</span>
+      </button>
+      <div class="copy-group">
+        <button class="primary" id="copy" data-copy="wechat" type="button" title="复制为公众号排版" aria-label="复制到公众号">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+          <span class="copy-label">复制到公众号</span>
+        </button>
+        <button class="primary copy-caret" id="copy-menu-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="copy-menu" aria-label="更多复制选项" title="更多复制选项：掘金 / 图片轮播 / Markdown">
+          <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+        </button>
+        <div class="copy-menu" id="copy-menu" role="menu" hidden>
+          <div class="copy-menu-head">COPY OPTIONS <span>更多复制选项</span></div>
+          <button role="menuitem" type="button" data-copy="juejin">
+            <span class="menu-icon">掘</span>
+            <span class="menu-text"><b>掘金</b><small>保留精简样式；Markdown 模式见下一项</small></span>
+          </button>
+          <button role="menuitem" type="button" data-copy="carousel">
+            <span class="menu-icon">↔</span>
+            <span class="menu-text"><b>图片轮播（当前设置）</b><small>按「细节 → 图片排布」复制左右滑动或自动轮播块</small></span>
+          </button>
+          <button role="menuitem" type="button" data-copy="markdown">
+            <span class="menu-icon">Md</span>
+            <span class="menu-text"><b>Markdown 原文</b><small>适合掘金等支持 Markdown 的编辑器</small></span>
+          </button>
+          <div class="copy-menu-tip">多图组按「细节 → 图片排布」的设置输出；粘贴后请在公众号手机预览里核对。</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <aside id="layout-settings" aria-label="排版设置">
+      <div class="inspector-head">
+        <div class="inspector-topline">
+          <span class="eyebrow">DESIGN INSPECTOR</span>
+          <button class="icon-btn inspector-close" id="inspector-close" type="button" aria-label="关闭排版设置">×</button>
+        </div>
+        <div class="inspector-title-row">
+          <h2>排版设计</h2>
+          <span class="inspector-count">16 / 19</span>
+        </div>
+        <p class="inspector-sub">让内容，值得读完。</p>
+      </div>
+
+      <div class="inspector-tabs" role="tablist" aria-label="排版设置分类">
+        <button class="inspector-tab active" type="button" role="tab" data-panel-target="theme" aria-selected="true">主题</button>
+        <button class="inspector-tab" type="button" role="tab" data-panel-target="heading" aria-selected="false">标题</button>
+        <button class="inspector-tab" type="button" role="tab" data-panel-target="detail" aria-selected="false">细节</button>
+      </div>
+
+      <div class="inspector-body">
+        <section class="inspector-panel" data-panel="theme" role="tabpanel" aria-label="主题风格">
+          <div class="panel-heading">
+            <h3>主题风格</h3>
+            <span>PRESETS</span>
+          </div>
+
+          <p class="panel-note">主题决定强调色、引用与节奏；标题样式选「跟随主题」时，才能看到主题自带的标题设计。</p>
+
+          <div class="themes" id="themes">
+            <button class="theme active" data-theme="warm" type="button">
+              <span class="theme-art warm">
+                <span class="art-kicker">THE WEEKLY LETTER</span>
+                <span class="art-title">把观点<br>写成故事</span>
+                <span class="art-rule"></span>
+                <span class="art-lines"><i></i><i></i><i></i></span>
+              </span>
+              <span class="theme-label">
+                <span class="theme-name">温暖专栏<small>LETTER</small></span>
+                <span class="check">✓</span>
+              </span>
+            </button>
+
+            <button class="theme" data-theme="guide" type="button">
+              <span class="theme-art guide">
+                <span class="art-kicker">STEP BY STEP</span>
+                <span class="art-title">从这一步<br>开始</span>
+                <span class="art-rule"></span>
+                <span class="art-lines"><i></i><i></i><i></i></span>
+              </span>
+              <span class="theme-label">
+                <span class="theme-name">步骤教程<small>GUIDE</small></span>
+                <span class="check">✓</span>
+              </span>
+            </button>
+
+            <button class="theme" data-theme="minimal" type="button">
+              <span class="theme-art minimal">
+                <span class="art-kicker">LESS, BUT BETTER.</span>
+                <span class="art-title">简单一点<br>刚好</span>
+                <span class="art-rule"></span>
+                <span class="art-lines"><i></i><i></i><i></i></span>
+              </span>
+              <span class="theme-label">
+                <span class="theme-name">极简清单<small>MINIMAL</small></span>
+                <span class="check">✓</span>
+              </span>
+            </button>
+
+            <button class="theme" data-theme="mist" type="button">
+              <span class="theme-art mist">
+                <span class="art-kicker">MISTY BLUE.</span>
+                <span class="art-title">雾蓝 · 克制<br>而清新</span>
+                <span class="art-rule"></span>
+                <span class="art-lines"><i></i><i></i><i></i></span>
+              </span>
+              <span class="theme-label">
+                <span class="theme-name">雾蓝专栏<small>COLUMN</small></span>
+                <span class="check">✓</span>
+              </span>
+            </button>
+
+            <button class="theme" data-theme="forest" type="button">
+              <span class="theme-art forest">
+                <span class="art-kicker">FIELD NOTES</span>
+                <span class="art-title">把日常<br>写成手记</span>
+                <span class="art-rule"></span>
+                <span class="art-lines"><i></i><i></i><i></i></span>
+              </span>
+              <span class="theme-label">
+                <span class="theme-name">青瓷手记<small>CELADON</small></span>
+                <span class="check">✓</span>
+              </span>
+            </button>
+
+            <button class="theme" data-theme="terracotta" type="button">
+              <span class="theme-art terracotta">
+                <span class="art-kicker">GOLDEN HOUR</span>
+                <span class="art-title">把观点<br>写得温暖</span>
+                <span class="art-rule"></span>
+                <span class="art-lines"><i></i><i></i><i></i></span>
+              </span>
+              <span class="theme-label">
+                <span class="theme-name">赤陶日落<small>TERRACOTTA</small></span>
+                <span class="check">✓</span>
+              </span>
+            </button>
+
+            <button class="theme" data-theme="press" type="button">
+              <span class="theme-art press">
+                <span class="art-kicker">THE DAILY PRESS</span>
+                <span class="art-title">把事实<br>写成报道</span>
+                <span class="art-rule"></span>
+                <span class="art-lines"><i></i><i></i><i></i></span>
+              </span>
+              <span class="theme-label">
+                <span class="theme-name">铅印黑白<small>PRESS</small></span>
+                <span class="check">✓</span>
+              </span>
+            </button>
+
+            <button class="theme" data-theme="ink" type="button">
+              <span class="theme-art ink">
+                <span class="art-kicker">INK &amp; SEAL</span>
+                <span class="art-title">把思考<br>落在纸上</span>
+                <span class="art-rule"></span>
+                <span class="art-lines"><i></i><i></i><i></i></span>
+              </span>
+              <span class="theme-label">
+                <span class="theme-name">墨韵朱砂<small>SEAL</small></span>
+                <span class="check">✓</span>
+              </span>
+            </button>
+
+            <button class="theme" data-theme="emerald" type="button">
+              <span class="theme-art emerald">
+                <span class="art-kicker">CANGWU BRIEF</span>
+                <span class="art-title">把重点<br>做成头条</span>
+                <span class="art-rule"></span>
+                <span class="art-lines"><i></i><i></i><i></i></span>
+              </span>
+              <span class="theme-label">
+                <span class="theme-name">苍梧快讯<small>CANGWU</small></span>
+                <span class="check">✓</span>
+              </span>
+            </button>
+
+            <button class="theme" data-theme="redwhite" type="button">
+              <span class="theme-art redwhite">
+                <span class="art-kicker">VERMILION OPINION</span>
+                <span class="art-title">把观点<br>写得锋利</span>
+                <span class="art-rule"></span>
+                <span class="art-lines"><i></i><i></i><i></i></span>
+              </span>
+              <span class="theme-label">
+                <span class="theme-name">朱栏社论<small>VERMILION</small></span>
+                <span class="check">✓</span>
+              </span>
+            </button>
+
+            <button class="theme" data-theme="graphite" type="button">
+              <span class="theme-art graphite">
+                <span class="art-kicker">INKSTONE ORDER</span>
+                <span class="art-title">让结构<br>自己说话</span>
+                <span class="art-rule"></span>
+                <span class="art-lines"><i></i><i></i><i></i></span>
+              </span>
+              <span class="theme-label">
+                <span class="theme-name">砚灰秩序<small>ORDER</small></span>
+                <span class="check">✓</span>
+              </span>
+            </button>
+
+            <button class="theme" data-theme="zen" type="button">
+              <span class="theme-art zen">
+                <span class="art-kicker">SILENT MOUNTAIN</span>
+                <span class="art-title">安静<br>也有力量</span>
+                <span class="art-rule"></span>
+                <span class="art-lines"><i></i><i></i><i></i></span>
+              </span>
+              <span class="theme-label">
+                <span class="theme-name">空山听墨<small>SILENCE</small></span>
+                <span class="check">✓</span>
+              </span>
+            </button>
+
+            <button class="theme" data-theme="ticket" type="button">
+              <span class="theme-art ticket">
+                <span class="art-kicker">PLATFORM NOTES</span>
+                <span class="art-title">把体验<br>写成手账</span>
+                <span class="art-rule"></span>
+                <span class="art-lines"><i></i><i></i><i></i></span>
+              </span>
+              <span class="theme-label">
+                <span class="theme-name">月台手账<small>PLATFORM</small></span>
+                <span class="check">✓</span>
+              </span>
+            </button>
+
+            <button class="theme" data-theme="olive" type="button">
+              <span class="theme-art olive">
+                <span class="art-kicker">MOSS ARCHIVE</span>
+                <span class="art-title">把经验<br>收进档案</span>
+                <span class="art-rule"></span>
+                <span class="art-lines"><i></i><i></i><i></i></span>
+              </span>
+              <span class="theme-label">
+                <span class="theme-name">苔痕档案<small>ARCHIVE</small></span>
+                <span class="check">✓</span>
+              </span>
+            </button>
+
+            <button class="theme" data-theme="lime" type="button">
+              <span class="theme-art lime">
+                <span class="art-kicker">LIME SODA</span>
+                <span class="art-title">让内容<br>轻一点</span>
+                <span class="art-rule"></span>
+                <span class="art-lines"><i></i><i></i><i></i></span>
+              </span>
+              <span class="theme-label">
+                <span class="theme-name">青柠气泡<small>LIME</small></span>
+                <span class="check">✓</span>
+              </span>
+            </button>
+
+            <button class="theme" data-theme="nocturne" type="button">
+              <span class="theme-art nocturne">
+                <span class="art-kicker">NIGHT FLIGHT</span>
+                <span class="art-title">把思考<br>带进夜色</span>
+                <span class="art-rule"></span>
+                <span class="art-lines"><i></i><i></i><i></i></span>
+              </span>
+              <span class="theme-label">
+                <span class="theme-name">夜航蓝调<small>NOCTURNE</small></span>
+                <span class="check">✓</span>
+              </span>
+            </button>
+          </div>
+
+        </section>
+
+        <section class="inspector-panel heading-section" data-panel="heading" role="tabpanel" aria-label="标题样式" hidden>
+          <div class="panel-heading">
+            <h3>标题样式</h3>
+            <button class="text-button" type="button" data-heading-style="auto" aria-pressed="false">跟随主题</button>
+          </div>
+          <p class="heading-help">18 种标题设计，点击即应用全文。</p>
+          <select id="headingstyle" hidden aria-label="标题样式">
+            <option value="auto">跟随主题</option>
+            <option value="editorial">大字刊物</option>
+            <option value="splitlabel" selected>黑标拼贴</option>
+            <option value="folio">侧页索引</option>
+            <option value="frame">双框书签</option>
+            <option value="ribbon">折角色签</option>
+            <option value="notch">留白坐标</option>
+            <option value="techplate">科技刊头</option>
+            <option value="sticker">错位标签</option>
+            <option value="sidenote">章节侧签</option>
+            <option value="magazine">杂志横栏</option>
+            <option value="marker">重点荧光</option>
+            <option value="rail">左侧竖线</option>
+            <option value="underline">细线分隔</option>
+            <option value="card">浅底卡片</option>
+            <option value="number">编号标签</option>
+            <option value="center">居中章节</option>
+            <option value="tagline">居中浅底</option>
+            <option value="double">双线强调</option>
+          </select>
+
+          <div class="featured-headings">
+            <button class="featured-heading" type="button" data-heading-style="tagline" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">01</span><span class="feature-name">居中浅底</span><span class="feature-desc">浅灰标签 · 硬色短线</span></span>
+              <span class="heading-specimen" data-specimen="tagline" data-title="用结果说话"></span>
+            </button>
+            <button class="featured-heading" type="button" data-heading-style="editorial" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">02</span><span class="feature-name">大字刊物</span><span class="feature-desc">粗黑编号 · 锐利留白</span></span>
+              <span class="heading-specimen" data-specimen="editorial" data-title="把观点讲清楚"></span>
+            </button>
+            <button class="featured-heading selected" type="button" data-heading-style="splitlabel" aria-pressed="true">
+              <span class="featured-meta"><span class="feature-index">03</span><span class="feature-name">黑标拼贴</span><span class="feature-desc">黑色章节标 · 浅色纸面</span></span>
+              <span class="heading-specimen" data-specimen="splitlabel" data-title="好工具，用结果说话"></span>
+            </button>
+            <button class="featured-heading" type="button" data-heading-style="folio" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">04</span><span class="feature-name">侧页索引</span><span class="feature-desc">衬线标题 · 编辑部气质</span></span>
+              <span class="heading-specimen" data-specimen="folio" data-title="让经验成为方法"></span>
+            </button>
+            <button class="featured-heading" type="button" data-heading-style="frame" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">05</span><span class="feature-name">双框书签</span><span class="feature-desc">细线双框 · 居中秩序</span></span>
+              <span class="heading-specimen" data-specimen="frame" data-title="把复杂的事说简单"></span>
+            </button>
+            <button class="featured-heading" type="button" data-heading-style="ribbon" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">06</span><span class="feature-name">折角色签</span><span class="feature-desc">色签层叠 · 清爽教程</span></span>
+              <span class="heading-specimen" data-specimen="ribbon" data-title="从真实问题开始"></span>
+            </button>
+            <button class="featured-heading" type="button" data-heading-style="notch" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">07</span><span class="feature-name">留白坐标</span><span class="feature-desc">右上索引 · 极简留白</span></span>
+              <span class="heading-specimen" data-specimen="notch" data-title="找到自己的节奏"></span>
+            </button>
+            <button class="featured-heading" type="button" data-heading-style="techplate" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">08</span><span class="feature-name">科技刊头</span><span class="feature-desc">顶部色条 · 理性刊头</span></span>
+              <span class="heading-specimen" data-specimen="techplate" data-title="把复杂的事讲清楚"></span>
+            </button>
+            <button class="featured-heading" type="button" data-heading-style="sticker" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">09</span><span class="feature-name">错位标签</span><span class="feature-desc">错位边框 · 手作标签</span></span>
+              <span class="heading-specimen" data-specimen="sticker" data-title="先做，再优化"></span>
+            </button>
+            <button class="featured-heading" type="button" data-heading-style="sidenote" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">10</span><span class="feature-name">章节侧签</span><span class="feature-desc">大号侧注 · 杂志目录</span></span>
+              <span class="heading-specimen specimen-sidenote" data-specimen="sidenote" data-title="让经验有据可循"></span>
+            </button>
+            <button class="featured-heading" type="button" data-heading-style="magazine" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">11</span><span class="feature-name">杂志横栏</span><span class="feature-desc">上下横栏 · 专题气质</span></span>
+              <span class="heading-specimen" data-specimen="magazine" data-title="这一期，聊点真的"></span>
+            </button>
+            <button class="featured-heading" type="button" data-heading-style="marker" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">12</span><span class="feature-name">重点荧光</span><span class="feature-desc">荧光扫过 · 重点句</span></span>
+              <span class="heading-specimen" data-specimen="marker" data-title="别错过关键一步"></span>
+            </button>
+            <button class="featured-heading" type="button" data-heading-style="rail" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">13</span><span class="feature-name">左侧竖线</span><span class="feature-desc">竖线引导 · 清爽提纲</span></span>
+              <span class="heading-specimen" data-specimen="rail" data-title="从一个小问题开始"></span>
+            </button>
+            <button class="featured-heading" type="button" data-heading-style="underline" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">14</span><span class="feature-name">细线分隔</span><span class="feature-desc">细线收束 · 安静章节</span></span>
+              <span class="heading-specimen" data-specimen="underline" data-title="把话说到点上"></span>
+            </button>
+            <button class="featured-heading" type="button" data-heading-style="card" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">15</span><span class="feature-name">浅底卡片</span><span class="feature-desc">浅底承托 · 柔和分区</span></span>
+              <span class="heading-specimen" data-specimen="card" data-title="值得反复用的方法"></span>
+            </button>
+            <button class="featured-heading" type="button" data-heading-style="number" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">16</span><span class="feature-name">编号标签</span><span class="feature-desc">章节编号 · 步骤清晰</span></span>
+              <span class="heading-specimen" data-specimen="number" data-title="先定义真正的问题"></span>
+            </button>
+            <button class="featured-heading" type="button" data-heading-style="center" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">17</span><span class="feature-name">居中章节</span><span class="feature-desc">居中双线 · 仪式感</span></span>
+              <span class="heading-specimen" data-specimen="center" data-title="慢一点，会更快"></span>
+            </button>
+            <button class="featured-heading" type="button" data-heading-style="double" aria-pressed="false">
+              <span class="featured-meta"><span class="feature-index">18</span><span class="feature-name">双线强调</span><span class="feature-desc">双线压底 · 结论强调</span></span>
+              <span class="heading-specimen" data-specimen="double" data-title="结论要经得起推敲"></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="inspector-panel" data-panel="detail" role="tabpanel" aria-label="正文细节" hidden>
+          <div class="settings-section">
+            <div class="panel-heading">
+              <h3>正文设置</h3>
+              <button id="reset" class="text-button" type="button">重置</button>
+            </div>
+
+            <label class="setting-label" for="font">字号 <output id="fontvalue">16 px</output></label>
+            <input type="range" id="font" min="14" max="20" value="16">
+
+            <label class="setting-label" for="leading">行高 <output id="leadingvalue">1.9</output></label>
+            <input type="range" id="leading" min="1.5" max="2.2" step="0.05" value="1.9">
+
+            <label class="setting-label" for="spacing">段间距 <output id="spacingvalue">18 px</output></label>
+            <input type="range" id="spacing" min="8" max="28" value="18">
+
+            <label class="setting-label" for="padx">左右边距 <output id="padxvalue">0 px</output></label>
+            <input type="range" id="padx" min="0" max="24" step="2" value="0">
+
+            <div class="accent-row">
+              <label class="setting-label accent-label" for="accent">强调色 <output id="accentvalue">#a05e42</output></label>
+              <input type="color" id="accent" value="#a05e42">
+            </div>
+
+            <label class="setting-label" for="bgstyle">画布背景
+              <select id="bgstyle" class="bg-style-select" aria-label="画布背景">
+                <option value="none" selected>无背景</option>
+                <option value="grid">细网格</option>
+                <option value="dots">点阵</option>
+                <option value="lines">横线纸</option>
+                <option value="vertical">竖线纸</option>
+                <option value="paper">纸纹</option>
+                <option value="warm">暖色渐变</option>
+                <option value="mist">雾蓝渐变</option>
+              </select>
+              <input type="checkbox" id="gridbg" hidden>
+            </label>
+
+            <div id="gridsize-group" hidden>
+              <label class="setting-label" for="gridsize">图案间距 <output id="gridsizevalue">24 px</output></label>
+              <input type="range" id="gridsize" min="8" max="64" step="2" value="24" disabled>
+            </div>
+          </div>
+
+          <div class="settings-section gallery-layout-section">
+            <div class="panel-heading">
+              <h3>图片排布</h3>
+              <span>GALLERY</span>
+            </div>
+            <label class="setting-label" for="imgcarousel">多图横排
+              <select id="imgcarousel" aria-label="多图横排方式">
+                <option value="swipe" selected>左右滑动</option>
+                <option value="auto">自动轮播</option>
+                <option value="off">竖排显示</option>
+              </select>
+            </label>
+            <p class="setting-hint">连续 2 张以上图片会自动成组。左右滑动用公众号原生手势，最稳；自动轮播用 SVG 动画，个别旧版本可能不播放。</p>
+            <p class="setting-status" id="imggroups-status"></p>
+          </div>
+
+          <div class="settings-section options">
+            <label class="option-row">
+              <span class="option-text"><b>外链转文末参考资料</b><small>把正文中的外链收拢为文末编号</small></span>
+              <input type="checkbox" id="footnotes" checked>
+            </label>
+            <label class="option-row">
+              <span class="option-text"><b>显示章节标签</b><small>标题旁显示 SECTION 编号</small></span>
+              <input type="checkbox" id="labels">
+            </label>
+            <label class="option-row">
+              <span class="option-text"><b>正文显示主标题</b><small>在文章顶部保留 H1 标题</small></span>
+              <input type="checkbox" id="showtitle" checked>
+            </label>
+            <label class="option-row">
+              <span class="option-text"><b>图片边框</b><small>为图片添加细边与柔和投影</small></span>
+              <input type="checkbox" id="imgborder" checked>
+            </label>
+            <label class="option-row">
+              <span class="option-text"><b>加入作者介绍</b><small>在文章末尾附一段作者签名</small></span>
+              <input type="checkbox" id="brandtoggle">
+            </label>
+            <label class="bio-field">
+              <span>作者介绍</span>
+              <textarea id="bio" aria-label="作者介绍" placeholder="填写你的作者介绍">我是泽安，外企技术经理，15 万粉 AI 博主。分享实测过的 AI 工具和办公方法。</textarea>
+              <small class="bio-hint">开启上方「加入作者介绍」后，这段文字会出现在文末。</small>
+            </label>
+
+            <label class="option-row proxy-row">
+              <span class="option-text"><b>图片外链走代理</b><small>改写外链，绕过平台防盗链</small></span>
+              <select id="imgproxy" aria-label="图片外链代理">
+                <option value="auto" selected>自动</option>
+                <option value="all">全部</option>
+                <option value="off">不改写</option>
+              </select>
+            </label>
+            <p class="setting-hint">公众号 / CSDN / 掘金粘图时由平台服务端转存原图。源站设了防盗链会报「转存图片地址不存在」，自动档会把外链换成代理直链绕过拦截。</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="inspector-foot">
+        <button class="btn html-button" id="html" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 5l-3 14"/></svg>
+          导出排版 HTML
+        </button>
+        <p class="privacy">文章保存在当前浏览器。<br>换设备前，记得导出备份。</p>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <div class="workspace-top">
+        <div class="doc-heading">
+          <span class="doc-kicker">CURRENT DRAFT <i>·</i> 当前草稿</span>
+          <input id="title" aria-label="文章名称" value="让公众号文章排版变得超级简单" spellcheck="false">
+          <div class="doc-subline">
+            <span class="doc-badge">UNPUBLISHED</span>
+            <span>实时预览</span>
+            <span class="dot-sep"></span>
+            <span>本地保存</span>
+          </div>
+        </div>
+        <div class="workspace-actions">
+          <label class="sync-control">
+            <input type="checkbox" id="syncscroll" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            联动滚动
+          </label>
+          <button class="subtle" id="sample" type="button">载入示例</button>
+          <button class="btn ghost settings-toggle" id="settings-toggle" type="button" aria-expanded="false" aria-controls="layout-settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+            排版设置
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-view" role="tablist" aria-label="切换原稿与预览">
+        <button class="active" type="button" data-mobile-view="editor" role="tab" aria-selected="true">原稿</button>
+        <button type="button" data-mobile-view="preview" role="tab" aria-selected="false">预览</button>
+      </div>
+
+      <div class="edit-grid">
+        <section class="editor-pane">
+          <div class="pane-bar">
+            <div class="pane-title">
+              <span class="pane-index">01</span>
+              <strong>Markdown 原稿</strong>
+              <span class="pane-badge">SOURCE</span>
+            </div>
+            <span class="pane-hint">支持飞书富文本粘贴</span>
+          </div>
+
+          <div class="format-bar" aria-label="格式工具">
+            <button id="undo" type="button" title="撤销（Ctrl+Z）" aria-label="撤销" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+            </button>
+            <button id="redo" type="button" title="重做（Ctrl+Shift+Z）" aria-label="重做" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+            </button>
+            <span class="format-sep" aria-hidden="true"></span>
+
+            <select id="blocktype" class="format-heading" aria-label="段落样式" title="段落样式">
+              <option value="p">正文</option>
+              <option value="h1">H1</option>
+              <option value="h2">H2</option>
+              <option value="h3">H3</option>
+              <option value="h4">H4</option>
+              <option value="h5">H5</option>
+              <option value="h6">H6</option>
+            </select>
+            <span class="format-sep" aria-hidden="true"></span>
+
+            <button data-insert="bold" type="button" title="加粗（**）"><b>B</b></button>
+            <button data-insert="italic" type="button" title="斜体（*）"><i>I</i></button>
+            <button data-insert="underline" type="button" title="下划线（&lt;u&gt;）"><u>U</u></button>
+            <button data-insert="strike" type="button" title="删除线（~~）"><s>S</s></button>
+            <button data-insert="code" type="button" title="行内代码" class="fmt-code">&lt;/&gt;</button>
+            <span class="format-sep" aria-hidden="true"></span>
+
+            <label class="format-swatch" title="文字颜色">
+              <span>A</span>
+              <input type="color" id="textcolor" value="#c8452f" aria-label="文字颜色">
+            </label>
+            <label class="format-swatch" title="背景高亮">
+              <span>▮</span>
+              <input type="color" id="highlightcolor" value="#fff3a3" aria-label="背景高亮">
+            </label>
+            <span class="format-sep" aria-hidden="true"></span>
+
+            <button data-insert="quote" type="button" title="引用">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2v1a3 3 0 0 1-3 3M20 7h-4a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2v1a3 3 0 0 1-3 3"/></svg>
+            </button>
+            <button data-insert="list" type="button" title="无序列表">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
+            </button>
+            <button data-insert="olist" type="button" title="有序列表" class="fmt-num">1.</button>
+            <button data-insert="task" type="button" title="待办清单" class="fmt-task">☐</button>
+            <span class="format-sep" aria-hidden="true"></span>
+
+            <button data-insert="link" type="button" title="链接">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.1-1.1"/></svg>
+            </button>
+            <button data-insert="image" type="button" title="图片">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+            </button>
+            <button id="video-insert" type="button" title="插入视频链接">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
+            </button>
+            <span class="format-sep" aria-hidden="true"></span>
+
+            <button data-insert="table" type="button" title="插入表格">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg>
+            </button>
+            <button data-insert="codeblock" type="button" title="代码块" class="fmt-codeblock">{ }</button>
+            <button data-insert="line" type="button" title="分隔线">―</button>
+            <span class="format-sep" aria-hidden="true"></span>
+
+            <button data-align="left" type="button" title="左对齐（清除对齐标记）" aria-label="左对齐">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg>
+            </button>
+            <button data-align="center" type="button" title="居中（插入对齐标记）" aria-label="居中">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg>
+            </button>
+            <button data-align="right" type="button" title="右对齐（插入对齐标记）" aria-label="右对齐">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg>
+            </button>
+            <button data-align="justify" type="button" title="两端对齐（插入对齐标记）" aria-label="两端对齐">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+            </button>
+            <span class="format-sep" aria-hidden="true"></span>
+
+            <button id="clear-format" type="button" title="清除选中文字的格式" class="fmt-clear">Tx</button>
+            <button id="normalize" class="format-text" type="button" title="整理标题空格和 Markdown 代码包装">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>
+              <span class="fmt-label">整理</span>
+            </button>
+          </div>
+
+
+        <textarea id="source" aria-label="Markdown 原稿" spellcheck="false" placeholder="在这里写下你的文章，或直接粘贴飞书 / Notion 富文本……"></textarea>
+
+          <div class="editor-bottom">
+            <span id="wordcount"></span>
+            <span class="editor-mode">MARKDOWN <i>·</i> UTF-8</span>
+          </div>
+        </section>
+
+        <div class="split-handle" id="split-handle" role="separator" aria-orientation="vertical" aria-label="调整编辑与预览宽度" tabindex="0"><span></span></div>
+
+        <section class="preview-pane">
+          <div class="pane-bar">
+            <div class="pane-title">
+              <span class="pane-index">02</span>
+              <strong>公众号预览</strong>
+              <span class="pane-badge live"><i></i>LIVE</span>
+            </div>
+            <div class="preview-controls">
+              <div class="device-switch" role="group" aria-label="预览设备">
+                <button type="button" data-preview-device="mobile" class="active" aria-pressed="true" title="手机版预览">手机</button>
+                <button type="button" data-preview-device="desktop" aria-pressed="false" title="电脑版预览（保留原稿）">电脑</button>
+              </div>
+              <label class="preview-gallery-control">
+                <input id="gallery" type="checkbox" checked title="控制网页预览和 HTML 导出中的多图收起效果">
+                多图收起
+              </label>
+              <select id="width" aria-label="手机预览宽度">
+                <option value="375">375 px</option>
+                <option value="390" selected>390 px</option>
+                <option value="430">430 px</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="preview-scroll">
+            <div class="preview-caption"><span class="caption-rule"></span><span id="preview-caption-text">WECHAT MOBILE PREVIEW</span></div>
+            <div class="device-shell">
+              <div class="device-screen">
+                <div class="desktop-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-address">mp.weixin.qq.com/s/••••••</span>
+                  <span class="browser-tools">⋯</span>
+                </div>
+                <div class="device-bar" aria-hidden="true">
+                  <span class="device-time">9:41</span>
+                  <span class="device-island"></span>
+                  <span class="device-signal"><i></i><i></i><i></i></span>
+                </div>
+                <div class="phone-page">
+                  <div class="publication"><span>泽安 · AI 工具测评</span><span>原创</span></div>
+                  <article id="article"></article>
+                  <div id="signature"></div>
+                </div>
+              </div>
+            </div>
+            <div class="preview-note" id="preview-note">点击图片或视频编辑备注 · 多图按「细节 → 图片排布」输出</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="bottom-bar">
+        <span class="link-state"><i></i><span id="linkstatus">联动开启 · 点击预览段落定位原稿</span></span>
+        <div class="bottom-actions">
+          <button class="visit-stat" id="visit-stat" type="button" title="查看访问统计">
+            <span class="visit-dot" aria-hidden="true"></span>
+            <span id="visit-stat-text">访问统计</span>
+          </button>
+          <span class="autosave-note">AUTO-SAVED LOCALLY</span>
+          <button id="check" type="button">检查输出 <span id="issuesCount">0</span></button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="settings-scrim" id="settings-scrim" aria-hidden="true"></div>
+
+  <input type="file" id="file" accept=".md,.txt,text/plain,text/markdown" hidden>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <dialog id="video-dialog" class="video-dialog">
+    <div class="dialog-head">
+      <div>
+        <span class="eyebrow">EMBED VIDEO</span>
+        <h2>插入视频</h2>
+      </div>
+      <button id="video-close" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="video-dialog-body">
+      <label class="zsxq-field">
+        <span>视频地址</span>
+        <input id="video-url" type="url" placeholder="https://example.com/video.mp4" autocomplete="off">
+      </label>
+      <p class="video-hint">这里插入的视频会在网页预览和 HTML 导出中播放。公众号正文不支持直接粘贴视频，复制时会保留一条上传提示和原地址；视频需要在公众号后台 / 视频号上传后再插入。</p>
+      <p class="video-hint">从飞书复制视频不会把视频文件带进剪贴板。请先拿到视频文件或可公开访问的直链，再在这里插入，或直接在公众号后台上传。</p>
+      <div class="video-actions">
+        <button id="video-cancel" type="button">取消</button>
+        <button id="video-save" class="primary" type="button">插入视频</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="visit-dialog" class="video-dialog visit-dialog">
+    <div class="dialog-head">
+      <div>
+        <span class="eyebrow">VISITS</span>
+        <h2>访问统计</h2>
+      </div>
+      <button id="visit-close" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="visit-dialog-body">
+      <div class="visit-summary">
+        <div class="visit-metric"><strong id="visit-today">0</strong><span>今日浏览</span></div>
+        <div class="visit-metric"><strong id="visit-today-unique">0</strong><span>今日访客</span></div>
+        <div class="visit-metric"><strong id="visit-total">0</strong><span>累计浏览</span></div>
+        <div class="visit-metric"><strong id="visit-total-unique">0</strong><span>累计访客</span></div>
+      </div>
+      <div class="visit-days" id="visit-days" aria-label="最近七天访问"></div>
+      <p class="visit-note" id="visit-note">统计来自同步后端；未启动后端时不可用。访客 ID 只保存在本机浏览器。</p>
+    </div>
+  </dialog>
+
+  <dialog id="report" class="report-dialog">
+    <div class="dialog-head">
+      <div>
+        <span class="eyebrow">PRE-FLIGHT CHECK</span>
+        <h2>输出检查</h2>
+      </div>
+      <button id="close-report" type="button" aria-label="关闭">×</button>
+    </div>
+    <div id="reportbody"></div>
+    <div class="report-actions">
+      <button id="exportimgs" type="button" hidden>导出全部图片</button>
+      <button id="copyimgs" type="button" hidden>复制图片地址清单</button>
+      <button id="reportdone" class="primary" type="button">知道了</button>
+    </div>
+  </dialog>
+
+  <dialog id="command-palette" class="command-palette" aria-label="快捷命令">
+    <div class="cmd-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="cmd-input" type="text" placeholder="搜索命令…" autocomplete="off" spellcheck="false" aria-label="搜索命令">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="cmd-list" id="cmd-list" role="listbox" aria-label="命令列表"></div>
+    <div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 执行</span><span class="cmd-foot-brand">ZEAN ATELIER</span></div>
+  </dialog>
+
+  <script type="module" src="app.js?v=96"></script>
+  <script src="zsxq-sync-ui.js?v=7" defer></script>
+  <script src="visit-stats.js?v=1" defer></script>
+  <script src="studio.js?v=9"></script>
+</body>
+</html>

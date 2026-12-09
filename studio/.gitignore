@@ -1,0 +1,16 @@
+# 本地部署 / 启动脚本：保留在本机，不提交
+zsxq-sync/DEPLOY.md
+zsxq-sync/start.sh
+start-studio.bat
+
+# 后端密钥、运行数据与依赖
+zsxq-sync/data/
+zsxq-sync/node_modules/
+node_modules/
+data/
+.env
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db
