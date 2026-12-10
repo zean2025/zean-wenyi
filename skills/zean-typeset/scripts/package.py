@@ -12,7 +12,7 @@ REPO_ROOT = SKILL_DIR.parent.parent
 STUDIO_DIR = REPO_ROOT / "studio"
 DIST_DIR = SKILL_DIR / "dist"
 STAGE_DIR = DIST_DIR / "zean-typeset"
-ZIP_PATH = SKILL_DIR / "zean-typeset-1.0.0.zip"
+ZIP_PATH = SKILL_DIR / "zean-typeset-1.0.1.zip"
 
 COPY_FILES = ("SKILL.md", "README.md", "LICENSE", "NOTICE", "package.json")
 COPY_DIRS = ("references", "scripts", "examples")

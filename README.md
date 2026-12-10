@@ -207,7 +207,7 @@ Skill 不需要知识星球后端，也不需要 token。
 
 ### 安装到 WorkBuddy / 豆包工作 / DeepSeek
 
-统一发布包：[zean-typeset-1.0.0.zip](./skills/zean-typeset/zean-typeset-1.0.0.zip)（zip 根目录直接是 `SKILL.md`）。
+统一发布包：[zean-typeset-1.0.1.zip](./skills/zean-typeset/zean-typeset-1.0.1.zip)（zip 根目录直接是 `SKILL.md`）。
 
 - **WorkBuddy**：在 [WorkBuddy 开放平台](https://open.workbuddy.cn/) 完成登录、实名认证和开发者信息后，进入技能发布，上传上面的 zip，提交审核；审核通过后可在 WorkBuddy 技能市场搜索「泽安文译公众号排版」。
 - **豆包工作**：切到「工作模式」→「技能 · 连接器 · 伙伴」→「新建 / 上传技能」→ 选择 zip；安装后新建任务或重启，在输入框输入 `/` 调用。
@@ -226,7 +226,7 @@ Skill 不需要知识星球后端，也不需要 token。
 │  ├─ serve.py              本地静态服务器（仅前端）
 │  └─ zsxq-sync/            可选：知识星球同步后端
 ├─ skills/zean-typeset/     AI 排版 Skill
-│  └─ zean-typeset-1.0.0.zip  可直接上传 WorkBuddy / 豆包
+│  └─ zean-typeset-1.0.1.zip  可直接上传 WorkBuddy / 豆包
 ├─ docs/                    README 截图
 ├─ LICENSE
 └─ README.md

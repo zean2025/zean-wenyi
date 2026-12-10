@@ -5,7 +5,7 @@ display_name_en: Zean Wenyi WeChat Typesetter
 description: 把 Markdown 排成可直接粘贴进微信公众号编辑器的 HTML。支持 16 套主题、18 种标题样式，以及用自然语言调整字号、行高、段距、背景、图片排布和作者签名；适用于“帮我排版 / 换个风格 / 调标题 / 生成公众号文章”等请求。
 description_zh: 用自然语言选择 16 套主题和 18 种标题样式，生成可粘贴到公众号的排版 HTML。
 description_en: Typeset Markdown for WeChat Official Accounts with 16 themes and 18 heading styles.
-version: 1.0.0
+version: 1.0.1
 author: "泽安"
 examples_zh:
   - "用空山听墨排版这篇文章，标题跟随主题，段落松一点。"

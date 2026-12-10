@@ -25,7 +25,7 @@ skills/zean-typeset/
     sample.md
     sample.spec.json
     brand.spec.json
-  zean-typeset-1.0.0.zip   # WorkBuddy / 豆包发布包
+  zean-typeset-1.0.1.zip   # WorkBuddy / 豆包发布包
   dist/                    # 打包中间目录，已 gitignore
   output/                  # 生成结果，已 gitignore
 ```
@@ -54,7 +54,7 @@ cd skills/zean-typeset
 python scripts/package.py
 ```
 
-会生成 `zean-typeset-1.0.0.zip`。zip 根目录直接是 `SKILL.md`，并包含：
+会生成 `zean-typeset-1.0.1.zip`。zip 根目录直接是 `SKILL.md`，并包含：
 
 - `references/`：主题、标题、spec、示例
 - `scripts/`：目录解析和渲染器
@@ -68,7 +68,7 @@ python scripts/package.py
 
 1. 打开 <https://open.workbuddy.cn/>，登录并完成实名认证。
 2. 补齐开发者信息（头像、昵称、简介），否则发布入口不会解锁。
-3. 进入技能发布管理，创建技能，上传 `zean-typeset-1.0.0.zip`。
+3. 进入技能发布管理，创建技能，上传 `zean-typeset-1.0.1.zip`。
 4. 填写展示名「泽安文译公众号排版」、简介、示例和分类，提交审核。
 5. 审核通过并发布后，用户可在 WorkBuddy 技能市场搜索并添加。
 
@@ -86,7 +86,7 @@ npm install
 
 1. 打开豆包工作，切到「工作模式」，先新建一个任务。
 2. 左侧进入「技能 · 连接器 · 伙伴」。
-3. 点「新建 / 上传技能」，选择 `zean-typeset-1.0.0.zip`。
+3. 点「新建 / 上传技能」，选择 `zean-typeset-1.0.1.zip`。
 4. 新建任务或重启豆包，在输入框输入 `/`，选择「泽安文译公众号排版」。
 
 ### 备用方法：复制到用户技能目录
@@ -94,7 +94,7 @@ npm install
 Windows PowerShell：
 
 ```powershell
-$zip = "$HOME\Downloads\zean-typeset-1.0.0.zip"
+$zip = "$HOME\Downloads\zean-typeset-1.0.1.zip"
 $dst = "$env:LOCALAPPDATA\DoubaoWork\User Data\Default\.doubaowork\agent_mode\workspace\.user_skills\zean-typeset"
 New-Item -ItemType Directory -Force $dst | Out-Null
 Expand-Archive $zip -DestinationPath $dst -Force
@@ -124,7 +124,7 @@ Windows PowerShell：
 
 ```powershell
 # 先安装 Node.js 18+；把 zip 放到 Downloads
-$zip = "$HOME\Downloads\zean-typeset-1.0.0.zip"
+$zip = "$HOME\Downloads\zean-typeset-1.0.1.zip"
 $dst = "$HOME\.dsh\skills\zean-typeset"
 New-Item -ItemType Directory -Force $dst | Out-Null
 Expand-Archive $zip -DestinationPath $dst -Force
@@ -138,7 +138,7 @@ macOS / Linux：
 ```bash
 npx @deepseek-ai/dsh web
 mkdir -p ~/.dsh/skills
-unzip zean-typeset-1.0.0.zip -d ~/.dsh/skills/zean-typeset
+unzip zean-typeset-1.0.1.zip -d ~/.dsh/skills/zean-typeset
 cd ~/.dsh/skills/zean-typeset
 npm install
 ```
